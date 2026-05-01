@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudinary File Share</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-orb orb-three"></div>
+
+    <section class="card">
+      <div class="badge">Fast • Secure • Global</div>
+      <h1>Cloud File Share</h1>
+      <p class="subtitle">
+        Upload any file and generate a permanent global link.
+      </p>
+
+      <label class="drop-zone" for="fileInput">
+        <input type="file" id="fileInput" />
+        <span class="upload-icon" aria-hidden="true">⬆</span>
+        <span class="drop-title">Drag & drop your file</span>
+        <span class="drop-subtitle" id="fileText">or click to browse</span>
+      </label>
+
+      <button id="uploadBtn" onclick="uploadFile()">
+        <span class="btn-text">Upload & Generate Global Link</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+      <div class="loader" id="loader" aria-live="polite"></div>
+
+      <div class="result" id="resultBox">
+        <p class="success">Your permanent global link is ready!</p>
+
+        <div class="preview" id="previewBox">
+          <img id="previewImage" />
+          <video id="previewVideo" controls></video>
+          <div id="previewFallback" class="preview-fallback">
+            <span class="preview-icon">📄</span>
+            <p>Preview not available</p>
+          </div>
+        </div>
+
+        <label>Cloudinary File Link</label>
+        <div class="link-row">
+          <input id="fileUrl" readonly />
+          <button onclick="copyText('fileUrl')">Copy</button>
+        </div>
+
+        <a id="openLink" class="open-btn" target="_blank">Open File</a>
+        <a id="downloadBtn" class="download-btn open-btn" target="_blank" download>
+          Download File
+        </a>
+      </div>
+
+      <p class="note">
+        Files are stored on Cloudinary, not on Render local storage. 
+        Links remain available as long as the file exists in your Cloudinary account.
+      </p>
+      <p class="credit">Developed by Pravin Jadhav</p>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
